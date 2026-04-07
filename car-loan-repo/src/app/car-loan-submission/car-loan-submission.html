@@ -1,0 +1,24 @@
+<h2>Car Loan Application</h2>
+<form (ngSubmit)="onSubmit()">
+  <div>
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" [(ngModel)]="application.name" name="name" required>
+  </div>
+  <div>
+    <label for="email">Email:</label>
+    <input type="email" id="email" [(ngModel)]="application.email" name="email" required>
+  </div>
+  <div>
+    <label for="carModel">Car Model:</label>
+    <input type="text" id="carModel" [(ngModel)]="application.carModel" name="carModel" required>
+  </div>
+  <div>
+    <label for="loanAmount">Loan Amount:</label>
+    <input type="number" id="loanAmount" [(ngModel)]="application.loanAmount" name="loanAmount" required>
+  </div>
+  <div>
+    <label for="income">Annual Income:</label>
+    <input type="number" id="income" [(ngModel)]="application.income" name="income" required>
+  </div>
+  <button type="submit">Submit Application</button>
+</form>
