@@ -1,24 +1,84 @@
-<h2>Home Loan Application</h2>
-<form (ngSubmit)="onSubmit()">
-  <div>
-    <label for="name">Full Name:</label>
-    <input type="text" id="name" [(ngModel)]="application.name" name="name" required>
+<div class="page">
+  <div class="hero">
+    <h1>Home Loan EMI Calculator</h1>
+    <p>Estimate your monthly repayments based on loan amount, tenure, and interest rate.</p>
   </div>
-  <div>
-    <label for="email">Email:</label>
-    <input type="email" id="email" [(ngModel)]="application.email" name="email" required>
+
+  <div class="calculator-card">
+    <div class="inputs">
+
+      <div class="field">
+        <div class="field-header">
+          <span class="field-label">Loan Amount</span>
+          <span class="field-value">{{ formatAmount(amount()) }}</span>
+        </div>
+        <input type="range" min="500000" max="50000000" step="100000"
+          [value]="amount()" (input)="amount.set(+$any($event.target).value)" />
+        <div class="range-labels"><span>5L</span><span>1Cr</span><span>2Cr</span><span>3Cr</span><span>5Cr</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <span class="field-label">Interest Rate</span>
+          <span class="field-value">{{ interestRate() }}%</span>
+        </div>
+        <input type="range" min="6" max="20" step="0.25"
+          [value]="interestRate()" (input)="interestRate.set(+$any($event.target).value)" />
+        <div class="range-labels"><span>6%</span><span>10%</span><span>15%</span><span>20%</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <span class="field-label">Duration</span>
+          <span class="field-value">{{ useCustom() ? customDuration() : duration() }} Yrs</span>
+        </div>
+        <div class="duration-btns">
+          @for (d of durations; track d) {
+            <button [class.active]="!useCustom() && duration() === d" (click)="selectDuration(d)">{{ d }} Yr</button>
+          }
+          <button [class.active]="useCustom()" (click)="selectCustom()">Custom</button>
+        </div>
+        @if (useCustom()) {
+          <input type="range" min="1" max="30" step="1"
+            [value]="customDuration()" (input)="customDuration.set(+$any($event.target).value)" />
+          <div class="range-labels"><span>1 Yr</span><span>15 Yrs</span><span>30 Yrs</span></div>
+        }
+      </div>
+
+    </div>
+
+    <div class="result">
+      <div class="emi-label">Monthly EMI</div>
+      <div class="emi-amount">{{ formatCurrency(emi()) }}</div>
+
+      <div class="donut-wrapper">
+        <svg viewBox="0 0 100 100" class="donut">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#fff2" stroke-width="16"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="16"
+            [attr.stroke-dasharray]="principalPercent() * 2.513 + ' ' + interestPercent() * 2.513"
+            stroke-dashoffset="62.8" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="16"
+            [attr.stroke-dasharray]="interestPercent() * 2.513 + ' ' + principalPercent() * 2.513"
+            [attr.stroke-dashoffset]="62.8 - principalPercent() * 2.513" />
+        </svg>
+        <div class="donut-legend">
+          <span class="dot principal"></span> Principal
+          <span class="dot interest"></span> Interest
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-row">
+          <span>Total Interest</span>
+          <span>{{ formatCurrency(totalInterest()) }}</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Total Payable</span>
+          <span>{{ formatCurrency(totalPayable()) }}</span>
+        </div>
+      </div>
+
+      <button class="apply-btn">Start Your Home Loan Journey</button>
+    </div>
   </div>
-  <div>
-    <label for="address">Property Address:</label>
-    <input type="text" id="address" [(ngModel)]="application.address" name="address" required>
-  </div>
-  <div>
-    <label for="loanAmount">Loan Amount:</label>
-    <input type="number" id="loanAmount" [(ngModel)]="application.loanAmount" name="loanAmount" required>
-  </div>
-  <div>
-    <label for="income">Annual Income:</label>
-    <input type="number" id="income" [(ngModel)]="application.income" name="income" required>
-  </div>
-  <button type="submit">Submit Application</button>
-</form>
+</div>

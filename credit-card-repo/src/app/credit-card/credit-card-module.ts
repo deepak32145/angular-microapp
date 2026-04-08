@@ -6,7 +6,6 @@ import { CreditCardRoutingModule } from './credit-card-routing-module';
 import { CreditCardSubmissionComponent } from '../credit-card-submission/credit-card-submission';
 
 @NgModule({
-  declarations: [CreditCardSubmissionComponent],
-  imports: [CommonModule, CreditCardRoutingModule, FormsModule],
+  imports: [CommonModule, CreditCardRoutingModule, FormsModule, CreditCardSubmissionComponent],
 })
 export class CreditCardModule {}

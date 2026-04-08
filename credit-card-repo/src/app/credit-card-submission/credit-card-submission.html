@@ -1,25 +1,84 @@
-<h2>Credit Card Application</h2>
-<form (ngSubmit)="onSubmit()">
-  <div>
-    <label for="name">Full Name:</label>
-    <input type="text" id="name" [(ngModel)]="application.name" name="name" required>
+<div class="page">
+  <div class="hero">
+    <h1>Credit Card EMI Calculator</h1>
+    <p>Convert your outstanding credit card balance into easy monthly instalments.</p>
   </div>
-  <div>
-    <label for="email">Email:</label>
-    <input type="email" id="email" [(ngModel)]="application.email" name="email" required>
+
+  <div class="calculator-card">
+    <div class="inputs">
+
+      <div class="field">
+        <div class="field-header">
+          <span class="field-label">Outstanding Balance</span>
+          <span class="field-value">{{ formatAmount(balance()) }}</span>
+        </div>
+        <input type="range" min="5000" max="500000" step="5000"
+          [value]="balance()" (input)="balance.set(+$any($event.target).value)" />
+        <div class="range-labels"><span>₹5K</span><span>₹1L</span><span>₹3L</span><span>₹5L</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <span class="field-label">Annual Interest Rate</span>
+          <span class="field-value">{{ interestRate() }}%</span>
+        </div>
+        <input type="range" min="12" max="48" step="0.5"
+          [value]="interestRate()" (input)="interestRate.set(+$any($event.target).value)" />
+        <div class="range-labels"><span>12%</span><span>24%</span><span>36%</span><span>48%</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <span class="field-label">Repayment Period</span>
+          <span class="field-value">{{ useCustom() ? customDuration() : duration() }} Months</span>
+        </div>
+        <div class="duration-btns">
+          @for (d of durations; track d) {
+            <button [class.active]="!useCustom() && duration() === d" (click)="selectDuration(d)">{{ d }} Mo</button>
+          }
+          <button [class.active]="useCustom()" (click)="selectCustom()">Custom</button>
+        </div>
+        @if (useCustom()) {
+          <input type="range" min="3" max="36" step="1"
+            [value]="customDuration()" (input)="customDuration.set(+$any($event.target).value)" />
+          <div class="range-labels"><span>3 Mo</span><span>18 Mo</span><span>36 Mo</span></div>
+        }
+      </div>
+
+    </div>
+
+    <div class="result">
+      <div class="emi-label">Monthly EMI</div>
+      <div class="emi-amount">{{ formatCurrency(emi()) }}</div>
+
+      <div class="donut-wrapper">
+        <svg viewBox="0 0 100 100" class="donut">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#fff2" stroke-width="16"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="16"
+            [attr.stroke-dasharray]="principalPercent() * 2.513 + ' ' + interestPercent() * 2.513"
+            stroke-dashoffset="62.8" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="16"
+            [attr.stroke-dasharray]="interestPercent() * 2.513 + ' ' + principalPercent() * 2.513"
+            [attr.stroke-dashoffset]="62.8 - principalPercent() * 2.513" />
+        </svg>
+        <div class="donut-legend">
+          <span class="dot principal"></span> Principal
+          <span class="dot interest"></span> Interest
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-row">
+          <span>Total Interest</span>
+          <span>{{ formatCurrency(totalInterest()) }}</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Total Payable</span>
+          <span>{{ formatCurrency(totalPayable()) }}</span>
+        </div>
+      </div>
+
+      <button class="apply-btn">Convert to EMI Now</button>
+    </div>
   </div>
-  <div>
-    <label for="cardType">Card Type:</label>
-    <select id="cardType" [(ngModel)]="application.cardType" name="cardType" required>
-      <option value="">Select</option>
-      <option value="visa">Visa</option>
-      <option value="mastercard">Mastercard</option>
-      <option value="amex">American Express</option>
-    </select>
-  </div>
-  <div>
-    <label for="income">Annual Income:</label>
-    <input type="number" id="income" [(ngModel)]="application.income" name="income" required>
-  </div>
-  <button type="submit">Submit Application</button>
-</form>
+</div>

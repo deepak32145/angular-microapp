@@ -1,0 +1,11 @@
+services:
+  app:
+    image: nginx:alpine
+    ports:
+      - "4200:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./base-repo/dist/base-repo:/usr/share/nginx/base:ro
+      - ./credit-card-repo/dist/credit-card-repo:/usr/share/nginx/credit-card:ro
+      - ./home-loan-repo/dist/home-loan-repo:/usr/share/nginx/home-loan:ro
+      - ./car-loan-repo/dist/car-loan-repo:/usr/share/nginx/car-loan:ro

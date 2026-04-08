@@ -6,7 +6,6 @@ import { CarLoanRoutingModule } from './car-loan-routing-module';
 import { CarLoanSubmissionComponent } from '../car-loan-submission/car-loan-submission';
 
 @NgModule({
-  declarations: [CarLoanSubmissionComponent],
-  imports: [CommonModule, CarLoanRoutingModule, FormsModule],
+  imports: [CommonModule, CarLoanRoutingModule, FormsModule, CarLoanSubmissionComponent],
 })
 export class CarLoanModule {}
