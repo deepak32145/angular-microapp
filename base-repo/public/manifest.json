@@ -1,0 +1,23 @@
+{
+  "credit-card": {
+    "js": "/credit-card/main.js",
+    "css": "/credit-card/styles.css",
+    "element": "app-credit-card",
+    "label": "Credit Card",
+    "icon": "💳"
+  },
+  "home-loan": {
+    "js": "/home-loan/main.js",
+    "css": "/home-loan/styles.css",
+    "element": "app-home-loan",
+    "label": "Home Loan",
+    "icon": "🏠"
+  },
+  "car-loan": {
+    "js": "/car-loan/main.js",
+    "css": "/car-loan/styles.css",
+    "element": "app-car-loan",
+    "label": "Car Loan",
+    "icon": "🚗"
+  }
+}

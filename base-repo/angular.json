@@ -19,23 +19,6 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-architects/native-federation:build",
-          "options": {
-            "target": "base-repo:_build",
-            "federationConfig": "federation.config.js",
-            "verbose": false
-          },
-          "configurations": {
-            "production": {
-              "target": "base-repo:_build:production"
-            },
-            "development": {
-              "target": "base-repo:_build:development"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "_build": {
           "builder": "@angular/build:application",
           "options": {
             "outputPath": {
@@ -47,49 +30,15 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              },
-              {
-                "glob": "es-module-shims.js",
-                "input": "node_modules/es-module-shims/dist",
-                "output": ""
-              },
-              {
-                "glob": "**/*",
-                "input": "../credit-card-repo/dist/credit-card-repo",
-                "output": "credit-card"
-              },
-              {
-                "glob": "**/*",
-                "input": "../home-loan-repo/dist/home-loan-repo",
-                "output": "home-loan"
-              },
-              {
-                "glob": "**/*",
-                "input": "../car-loan-repo/dist/car-loan-repo",
-                "output": "car-loan"
-              }
+              { "glob": "**/*", "input": "public" }
             ],
-            "styles": [
-              "src/styles.scss"
+            "styles": ["src/styles.scss"],
+            "budgets": [
+              { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" }
             ]
           },
           "configurations": {
             "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
               "outputHashing": "all"
             },
             "development": {
@@ -103,12 +52,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "base-repo:_build:production"
-            },
-            "development": {
-              "buildTarget": "base-repo:_build:development"
-            }
+            "production": { "buildTarget": "base-repo:build:production" },
+            "development": { "buildTarget": "base-repo:build:development" }
           },
           "defaultConfiguration": "development"
         },

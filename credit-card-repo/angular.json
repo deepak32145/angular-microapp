@@ -19,23 +19,6 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-architects/native-federation:build",
-          "options": {
-            "target": "credit-card-repo:_build",
-            "federationConfig": "federation.config.js",
-            "verbose": false
-          },
-          "configurations": {
-            "production": {
-              "target": "credit-card-repo:_build:production"
-            },
-            "development": {
-              "target": "credit-card-repo:_build:development"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "_build": {
           "builder": "@angular/build:application",
           "options": {
             "outputPath": {
@@ -46,32 +29,17 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "outputHashing": "none",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+              { "glob": "**/*", "input": "public" }
             ],
-            "styles": [
-              "src/styles.scss"
+            "styles": ["src/styles.scss"],
+            "budgets": [
+              { "type": "initial", "maximumWarning": "2MB", "maximumError": "5MB" }
             ]
           },
           "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
+            "production": {},
             "development": {
               "optimization": false,
               "extractLicenses": false,
@@ -83,12 +51,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "credit-card-repo:_build:production"
-            },
-            "development": {
-              "buildTarget": "credit-card-repo:_build:development"
-            }
+            "production": { "buildTarget": "credit-card-repo:build:production" },
+            "development": { "buildTarget": "credit-card-repo:build:development" }
           },
           "defaultConfiguration": "development"
         },

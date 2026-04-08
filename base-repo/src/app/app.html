@@ -5,18 +5,12 @@
       <span class="brand-name">LoanPortal</span>
     </div>
     <nav class="nav">
-      <a routerLink="/credit-card" routerLinkActive="active" class="nav-link">
-        <span class="nav-icon">&#x1F4B3;</span>
-        Credit Card
-      </a>
-      <a routerLink="/home-loan" routerLinkActive="active" class="nav-link">
-        <span class="nav-icon">&#x1F3E0;</span>
-        Home Loan
-      </a>
-      <a routerLink="/car-loan" routerLinkActive="active" class="nav-link">
-        <span class="nav-icon">&#x1F697;</span>
-        Car Loan
-      </a>
+      @for (item of navItems(); track item.path) {
+        <a [routerLink]="'/' + item.path" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">{{ item.icon }}</span>
+          {{ item.label }}
+        </a>
+      }
     </nav>
   </header>
 

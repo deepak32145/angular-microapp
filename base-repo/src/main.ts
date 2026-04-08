@@ -1,10 +1,5 @@
-import { initFederation } from '@angular-architects/native-federation';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
 
-initFederation({
-  'credit-card': '/credit-card/remoteEntry.json',
-  'home-loan': '/home-loan/remoteEntry.json',
-  'car-loan': '/car-loan/remoteEntry.json',
-})
-  .catch(err => console.error(err))
-  .then(() => import('./bootstrap'))
-  .catch(err => console.error(err));
+bootstrapApplication(App, appConfig).catch(err => console.error(err));
